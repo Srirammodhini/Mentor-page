@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2xre39e+n56oO/2mC5QfLqB4rLg3p4U2n5lOQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentor - Popular Courses</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            color: #444444;
+        }
+
+        /* --- Navbar Styles (Corrected) --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 15px 40px;
+            position: fixed;
+            z-index: 1000;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .navlogo {
+            color: green;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        .navlinks {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 25px;
+            margin: 0;
+        }
+        
+        .navlinks a {
+            text-decoration: none;
+            color: #555;
+            transition: color 0.3s ease;
+        }
+        
+        .navlinks a:hover {
+            color: green;
+        }
+        
+        .navlinks button {
+            background-color: green;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        /* --- Hero Section Styles --- */
+        .hero {
+            background: url('https://bootstrapmade.com/content/demo/Mentor/assets/img/hero-bg.jpg') center center no-repeat;
+            background-size: cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-left: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+        .hero-content {
+            color: white;
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+        }
+        .hero-btn {
+            border: white solid 2px;
+            border-radius: 25px;
+            background-color: transparent;
+            text-decoration: none;
+            padding: 10px 30px;
+            font-size: 1rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .hero-btn:hover {
+            background-color: green;
+            border-color: green;
+        }
+        
+        /* --- Custom Sections (Corrected) --- */
+        .my-custom-container, .matter, .info, .card-section {
+            padding: 60px 0;
+        }
+
+        .container-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .row-text {
+            flex: 1;
+            min-width: 300px;
+            font-size: 1.1rem;
+        }
+        .row-text h2 {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .row-text li {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        
+        .row-img {
+            flex: 1;
+            min-width: 300px;
+        }
+        .row-img img {
+            max-width: 100%;
+            border-radius: 5px;
+        }
+        
+        .matter {
+            background-color: #f6f7f8;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        
+        .matter_content {
+            text-align: center;
+            margin: 20px;
+        }
+        
+        .matter_content h2 {
+            font-size: 3em;
+            color: #20c997;
+            font-weight: bold;
+        }
+        
+        .matter_content p {
+            font-size: 1.2em;
+            color: #777;
+        }
+        
+        .info .box_one {
+            background-color: green;
+            color: white;
+            padding: 30px;
+            text-align: left;
+        }
+        .info .box_one h2 {
+            font-size: 1.75rem;
+            font-weight: bold;
+        }
+        .info .box_one p {
+            font-size: 1rem;
+            color: #e0e0e0;
+        }
+        
+        .info .box {
+            padding: 30px;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+        .info .box:hover {
+            border-color: green;
+            transform: translateY(-5px);
+        }
+        .info .box-icon i {
+            font-size: 2rem;
+            color: green;
+            margin-bottom: 15px;
+        }
+        .info .box h3 {
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+        .info .box p {
+            font-size: 0.9rem;
+            color: #a3a0a0;
+        }
+
+        .card-section .card_container {
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+        }
+        .card-section .card_container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        .card-section .card-icon i {
+            font-size: 2rem;
+            color: #20c997;
+        }
+        .card-section .card_container h4 {
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+        
+        /* --- Popular Courses Section (Key Fix) --- */
+        .popular-courses .row {
+            /* This is the key change! */
+            display: flex;
+            flex-wrap: wrap; /* Allows cards to wrap to the next line on small screens */
+            justify-content: center; /* Centers the cards horizontally */
+            gap: 20px; /* Adds consistent spacing between cards */
+        }
+        
+        .popular-courses .card-img-top {
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .course-card {
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        /* --- Trainer Section (Corrected) --- */
+        .team-card {
+            border: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .team-card img {
+            height: 400px;
+            object-fit: cover;
+        }
+        .team-card .social-links a {
+            color: #777;
+            margin: 0 8px;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+        .team-card .social-links a:hover {
+            color: #0d6efd;
+        }
+
+        /* --- Footer Styles --- */
+        .footer h4 {
+            font-weight: bold;
+        }
+        .footer .footer-links ul li {
+            padding: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="navlogo">MENTOR</div>
+        <div class="navlinks">
+            <a href="#" class="active">Home</a>
+            <a href="#">About</a>
+            <a href="#">Courses</a>
+            <a href="#">Trainers</a>
+            <a href="#">Events</a>
+            <a href="#">Pricing</a>
+            <a href="#">Dropdown</a>
+            <a href="#">Contact</a>
+            <button type="button">Get Started</button>
+        </div>
+    </div>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Learning Today, <br> Leading Tomorrow</h1>
+            <p>We are a team of talented designers making websites with Bootstrap</p>
+            <a href="#" class="hero-btn">Get Started</a>
+        </div>
+    </section>
+    
+    <section class="my-custom-container container">
+        <div class="container-content">
+            <div class="row-text">
+                <h2>Voluptatem dignissimos provident quasi corporis</h2>
+                <p class="intro"><em>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aligua.</em></p>
+                <li>Ullamco laboris nisi ut aliquip ex ea commodo consequat</li>
+                <li>Duis aute irure dolor in reprehenderit in voluptate velit</li>
+                <li>Ullamco laboris nisi ut ex ea commodo consequant. Duis aute irure dolor in reprehenderit in volupate trideta storacalaperda mastrio dolor eu fugiant nulla pariatur</li>
+                <button type="button" class="btn btn-success rounded-pill px-4">Read More -></button>
+            </div>
+            <div class="row-img">
+                <img src="https://bootstrapmade.com/content/demo/Mentor/assets/img/about.jpg" class="img-fluid" alt="">
+            </div>
+        </div>
+    </section>
+    
+    <section class="matter">
+        <div class="matter_content">
+            <h2>1232</h2>
+            <p>Students</p>
+        </div>
+        <div class="matter_content">
+            <h2>64</h2>
+            <p>Courses</p>
+        </div>
+        <div class="matter_content">
+            <h2>42</h2>
+            <p>Events</p>
+        </div>
+        <div class="matter_content">
+            <h2>24</h2>
+            <p>Trainer</p>
+        </div>
+    </section>
+    
+    <section class="info container py-5">
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="box_one">
+                    <h2>Why Choose Our Products?</h2>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Duis aute irure dolor in reprehenderit Asperiores dolores sed et. Tenetur quia eos. Autem tempore quibusdam vel necessitatibus optio ad corporis</p>
+                    <button type="button" class="btn btn-light rounded-pill px-4">Learn More ></button>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="box">
+                    <div class="box-icon">
+                        <i class="bi bi-clipboard-data"></i>
+                    </div>
+                    <h3>Corporis voluptates officia eiusmod</h3>
+                    <p>Consequuntur sunt aut quasi enim aliquam quae harum pariatur laboris nisi ut aliquip</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="box">
+                    <div class="box-icon">
+                        <i class="bi bi-gem"></i>
+                    </div>
+                    <h3>Ullamco laboris ladore pan</h3>
+                    <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="box">
+                    <div class="box-icon">
+                        <i class="bi bi-inboxes-fill"></i>
+                    </div>
+                    <h3>Labore consequatur incidid dolore</h3>
+                    <p>Aut suscipit cum memo aut omnis. Doloribes ut maiores omnis facere</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="card-section container py-5">
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card_container">
+                    <div class="card-icon">
+                        <i class="bi bi-eye"></i>
+                    </div>
+                    <h4>Lorem Ipsum</h4>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card_container">
+                    <div class="card-icon">
+                        <i class="bi bi-infinity"></i>
+                    </div>
+                    <h4>Dolor Sitema</h4>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card_container">
+                    <div class="card-icon">
+                        <i class="bi bi-mortarboard"></i>
+                    </div>
+                    <h4>Sed perspiciatis</h4>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card_container">
+                    <div class="card-icon">
+                        <i class="bi bi-nut"></i>
+                    </div>
+                    <h4>Magni dolores</h4>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card_container">
+                    <div class="card-icon">
+                        <i class="bi bi-shuffle"></i>
+                    </div>
+                    <h4>Nemo Enim</h4>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card_container">
+                    <div class="card-icon">
+                        <i class="bi bi-star"></i>
+                    </div>
+                    <h4>Eiusmod Tempor</h4>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card_container">
+                    <div class="card-icon">
+                        <i class="bi bi-x-diamond"></i>
+                    </div>
+                    <h4>Midela Teren</h4>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card_container">
+                    <div class="card-icon">
+                        <i class="bi bi-camera-video"></i>
+                    </div>
+                    <h4>Pira Neve</h4>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card_container">
+                    <div class="card-icon">
+                        <i class="bi bi-command"></i>
+                    </div>
+                    <h4>Diradra Pack</h4>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card_container">
+                    <div class="card-icon">
+                        <i class="bi bi-dribbble"></i>
+                    </div>
+                    <h4>Moton Ideal</h4>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card_container">
+                    <div class="card-icon">
+                        <i class="bi bi-activity"></i>
+                    </div>
+                    <h4>Verdo Park</h4>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card_container">
+                    <div class="card-icon">
+                        <i class="bi bi-brightness-high"></i>
+                    </div>
+                    <h4>Flavor Nivelanda</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="popular-courses py-5">
+        <div class="container">
+            <div class="section-title mb-4 text-center">
+                <small>COURSES</small>
+                <h2>POPULAR COURSES</h2>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card course-card h-100">
+                        <img src="https://bootstrapmade.com/content/templatefiles/Strategy/Strategy-bootstrap-website-template.webp" class="card-img-top" alt="Website Design">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-success">Web Development</span>
+                                <span class="fw-bold">$169</span>
+                            </div>
+                            <h5 class="card-title">Website Design</h5>
+                            <p class="card-text flex-grow-1">Et architecto provident deleniti facere repellat nobis iste. Id facere quia quae dolores dolorem tempore.</p>
+                            <div class="d-flex align-items-center justify-content-between mt-auto">
+                                <div class="d-flex align-items-center">
+                                    <img src="https://media.istockphoto.com/id/1500308602/photo/happy-black-man-mature-or-portrait-in-finance-office-about-us-company-profile-picture-or-ceo.jpg?s=612x612&w=0&k=20&c=3BWt_eT7QaaiGx4zI_K63pnntIp5Cv1qW8Pw-_bSlm8=" class="rounded-circle me-2" style="width: 30px; height: 30px; object-fit: cover;" alt="Antonio">
+                                    <span class="small">Antonio</span>
+                                </div>
+                                <div class="d-flex align-items-center small text-muted">
+                                    <i class="fa-regular fa-user me-1"></i> 50
+                                    <i class="fa-regular fa-heart ms-3 me-1"></i> 65
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card course-card h-100">
+                        <img src="https://d39eo07iavn1vt.cloudfront.net/Live/InstantPrint/Blog/Entry%20Images/e490edd5-e5e8-442a-81c6-ece86288deecWhat%20is%20SEO%20instantprint%20blog.jpg" class="card-img-top" alt="SEO">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-success">Marketing</span>
+                                <span class="fw-bold">$250</span>
+                            </div>
+                            <h5 class="card-title">Search Engine Optimization</h5>
+                            <p class="card-text flex-grow-1">Et architecto provident deleniti facere repellat nobis iste. Id facere quia quae dolores dolorem tempore.</p>
+                            <div class="d-flex align-items-center justify-content-between mt-auto">
+                                <div class="d-flex align-items-center">
+                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyW2MAFrFnfa_bT1jSttLbmvfotJcqQyCCGg&s" class="rounded-circle me-2" style="width: 30px; height: 30px; object-fit: cover;" alt="Lana">
+                                    <span class="small">Lana</span>
+                                </div>
+                                <div class="d-flex align-items-center small text-muted">
+                                    <i class="fa-regular fa-user me-1"></i> 35
+                                    <i class="fa-regular fa-heart ms-3 me-1"></i> 42
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card course-card h-100">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbqzMyTpYkBIvPKWP71ERpnHF18XbLPUN5fw&s" class="card-img-top" alt="Copywriting">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-success">Content</span>
+                                <span class="fw-bold">$180</span>
+                            </div>
+                            <h5 class="card-title">Copywriting</h5>
+                            <p class="card-text flex-grow-1">Et architecto provident deleniti facere repellat nobis iste. Id facere quia quae dolores dolorem tempore.</p>
+                            <div class="d-flex align-items-center justify-content-between mt-auto">
+                                <div class="d-flex align-items-center">
+                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRgEYjmxbtUvj_lFZq3EsS2thfNZMEkv89iw&s" class="rounded-circle me-2" style="width: 30px; height: 30px; object-fit: cover;" alt="Brandon">
+                                    <span class="small">Brandon</span>
+                                </div>
+                                <div class="d-flex align-items-center small text-muted">
+                                    <i class="fa-regular fa-user me-1"></i> 20
+                                    <i class="fa-regular fa-heart ms-3 me-1"></i> 85
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="team py-5">
+        <div class="container">
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card team-card">
+                        <img src="https://bootstrapmade.com/content/demo/Mentor/assets/img/trainers/trainer-1.jpg" class="card-img-top" alt="Walter White">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Walter White</h5>
+                            <p class="text-muted">Web Development</p>
+                            <p class="card-text">Magni qui quod omnis unde et eos fuga et exercitationem.</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card team-card">
+                        <img src="https://bootstrapmade.com/content/demo/Mentor/assets/img/trainers/trainer-2.jpg" class="card-img-top" alt="Sarah Jhinson">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Sarah Jhinson</h5>
+                            <p class="text-muted">Marketing</p>
+                            <p class="card-text">Repellat fugiat adipisci nemo illum nesciunt voluptas repellendus. In architecto rerum temporibus</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card team-card">
+                        <img src="https://bootstrapmade.com/content/demo/Mentor/assets/img/trainers/trainer-3.jpg" class="card-img-top" alt="William Anderson">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">William Anderson</h5>
+                            <p class="text-muted">Content</p>
+                            <p class="card-text">Voluptas necessitatibus occaecati quia. Earum totam consequuntur qui porro et laborum toro des clara</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer id="footer" class="footer bg-light pt-5">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-3 col-md-6 footer-contact">
+                    <h4>Mentor</h4>
+                    <p>
+                        A108 Adam Street <br>
+                        New York, NY 535022<br>
+                        United States <br><br>
+                        <strong>Phone:</strong> +1 5589 55488 55<br>
+                        <strong>Email:</strong> info@example.com<br>
+                    </p>
+                    <div class="social-links mt-3">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 footer-links">
+                    <h4>Useful Links</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Terms of service</a></li>
+                        <li><a href="#">Privacy policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 footer-links">
+                    <h4>Our Services</h4>
+                    <ul>
+                        <li><a href="#">Web Design</a></li>
+                        <li><a href="#">Web Development</a></li>
+                        <li><a href="#">Product Management</a></li>
+                        <li><a href="#">Marketing</a></li>
+                        <li><a href="#">Graphic Design</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 footer-newsletter">
+                    <h4>Our Newsletter</h4>
+                    <p>Subscribe to our newsletter and receive the latest news about our products and services!</p>
+                    <form action="#" method="post" class="d-flex">
+                        <input type="email" class="form-control me-2" placeholder="Enter your email">
+                        <button type="submit" class="btn btn-success">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="container text-center mt-4">
+            <div class="copyright">
+                &copy; Copyright <strong><span>Mentor</span></strong>. All Rights Reserved
+            </div>
+            <div class="credits">
+                Designed by <a href="#">BootstrapMade</a>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
